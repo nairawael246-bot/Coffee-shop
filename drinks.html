@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Drinks</title>
+
+    <style>
+        body {
+            background-color: #f5e6d3;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: #57351f;
+        }
+
+        .drink {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        img {
+            width: 200px;
+            height: 150px;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: #57351f;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #a66b42;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>Our Drinks ☕</h1>
+
+<div class="drink">
+    <h2>Coffee</h2>
+
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400">
+
+    <p>Price: 50 EGP</p>
+
+    <button onclick="order('Coffee')">Order</button>
+</div>
+
+
+<div class="drink">
+    <h2>Latte</h2>
+
+    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400">
+
+    <p>Price: 60 EGP</p>
+
+    <button onclick="order('Latte')">Order</button>
+</div>
+
+
+<div class="drink">
+    <h2>Cappuccino</h2>
+
+    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=400">
+
+    <p>Price: 65 EGP</p>
+
+    <button onclick="order('Cappuccino')">Order</button>
+</div>
+
+
+<div class="drink">
+    <h2>Iced Coffee</h2>
+
+    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400">
+
+    <p>Price: 70 EGP</p>
+
+    <button onclick="order('Iced Coffee')">Order</button>
+</div>
+
+
+<div class="drink">
+    <h2>Milkshake</h2>
+
+    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400">
+
+    <p>Price: 75 EGP</p>
+
+    <button onclick="order('Milkshake')">Order</button>
+</div>
+
+
+<div class="drink">
+    <h2>Orange Juice</h2>
+
+    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400">
+
+    <p>Price: 40 EGP</p>
+
+    <button onclick="order('Orange Juice')">Order</button>
+</div>
+
+
+<p id="result"></p>
+
+<a href="index.html">Back to Home</a>
+
+
+<script>
+
+    function order(name) {
+
+        document.getElementById("result").innerHTML =
+        "You ordered " + name + " ❤️";
+
+    }
+
+</script>
+
+</body>
+</html>

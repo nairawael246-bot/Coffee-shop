@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+
+    <style>
+        body {
+            background-color: #f5e6d3;
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 200px;
+        }
+
+        button {
+            background-color: #57351f;
+            color: white;
+            padding: 10px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Contact Us 📞</h1>
+
+<p>Send us a message</p>
+
+<input type="text" id="name" placeholder="Enter your name">
+
+<br>
+
+<input type="email" id="email" placeholder="Enter your email">
+
+<br>
+
+<input type="text" id="message" placeholder="Your message">
+
+<br><br>
+
+<button onclick="sendMessage()">Send</button>
+
+<p id="result"></p>
+
+<br>
+
+<a href="index.html">Back to Home</a>
+
+<script>
+    function sendMessage() {
+
+        var name = document.getElementById("name").value;
+
+        if (name == "") {
+            alert("Please enter your name");
+        } else {
+            document.getElementById("result").innerHTML =
+            "Thank you " + name + " for contacting us!";
+        }
+
+    }
+</script>
+
+</body>
+</html>
