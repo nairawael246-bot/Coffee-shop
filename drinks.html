@@ -5,13 +5,13 @@
 
     <style>
         body {
-            background-color: #f5e6d3;
+            background-color: #57351f;
             font-family: Arial;
             text-align: center;
         }
 
         h1 {
-            color: #57351f;
+            color: white;
         }
 
         .drink {
@@ -33,10 +33,34 @@
             padding: 10px 20px;
             border: none;
             cursor: pointer;
+            margin: 5px;
         }
 
         button:hover {
             background-color: #a66b42;
+        }
+
+        #cart {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        #result {
+            color: #57351f;
+            font-size: 18px;
+        }
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .total {
+            color: #57351f;
+            font-size: 22px;
+            font-weight: bold;
         }
 
     </style>
@@ -45,84 +69,136 @@
 <body>
 
 <h1>Our Drinks ☕</h1>
+<nav>
+        <a href="index.html">Home</a>
+        <a href="drinks.html">Drinks</a>
+        <a href="desserts.html">Desserts</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 
 <div class="drink">
     <h2>Coffee</h2>
-
     <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400">
-
     <p>Price: 50 EGP</p>
-
-    <button onclick="order('Coffee')">Order</button>
+    <button onclick="order('Coffee', 50)">Order</button>
 </div>
-
 
 <div class="drink">
     <h2>Latte</h2>
-
     <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400">
-
     <p>Price: 60 EGP</p>
-
-    <button onclick="order('Latte')">Order</button>
+    <button onclick="order('Latte', 60)">Order</button>
 </div>
-
 
 <div class="drink">
     <h2>Cappuccino</h2>
-
     <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=400">
-
     <p>Price: 65 EGP</p>
-
-    <button onclick="order('Cappuccino')">Order</button>
+    <button onclick="order('Cappuccino', 65)">Order</button>
 </div>
-
 
 <div class="drink">
     <h2>Iced Coffee</h2>
-
     <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400">
-
     <p>Price: 70 EGP</p>
-
-    <button onclick="order('Iced Coffee')">Order</button>
+    <button onclick="order('Iced Coffee', 70)">Order</button>
 </div>
-
 
 <div class="drink">
     <h2>Milkshake</h2>
-
     <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400">
-
     <p>Price: 75 EGP</p>
-
-    <button onclick="order('Milkshake')">Order</button>
+    <button onclick="order('Milkshake', 75)">Order</button>
 </div>
-
 
 <div class="drink">
     <h2>Orange Juice</h2>
-
     <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400">
-
     <p>Price: 40 EGP</p>
-
-    <button onclick="order('Orange Juice')">Order</button>
+    <button onclick="order('Orange Juice', 40)">Order</button>
 </div>
 
+<div id="cart">
 
-<p id="result"></p>
+    <h2> Your Orders 🛒 </h2>
 
-<a href="index.html">Back to Home</a>
+    <p id="result">No orders yet</p>
+
+    <p class="total">
+        Total: <span id="total">0</span> EGP
+    </p>
+
+    <button onclick="clearCart()">Clear</button>
+
+    <button onclick="checkout()">Checkout</button>
+
+</div>
+
 
 
 <script>
 
-    function order(name) {
+    let orders = [];
+    let total = 0;
 
-        document.getElementById("result").innerHTML =
-        "You ordered " + name + " ❤️";
+    function order(name, price) {
+
+        orders.push({
+            name: name,
+            price: price
+        });
+
+        total += price;
+
+        showOrders();
+
+    }
+
+    function showOrders() {
+
+        let result = "";
+
+        for (let i = 0; i < orders.length; i++) {
+
+            result += orders[i].name + " - "
+                   + orders[i].price + " EGP<br>";
+
+        }
+
+        if (orders.length === 0) {
+            result = "No orders yet";
+        }
+
+        document.getElementById("result").innerHTML = result;
+
+        document.getElementById("total").innerHTML = total;
+
+    }
+
+    function clearCart() {
+
+        orders = [];
+        total = 0;
+
+        showOrders();
+
+    }
+
+    function checkout() {
+
+        if (orders.length === 0) {
+
+            alert("Please order something first!");
+
+        } else {
+
+            alert("Your order is confirmed! ❤️ Total: "
+                  + total + " EGP");
+
+            clearCart();
+
+        }
 
     }
 

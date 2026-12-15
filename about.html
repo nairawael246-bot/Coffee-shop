@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>About Coffee Time</title>
 
     <style>
+
         body {
             background-color: #f5e6d3;
             font-family: Arial;
@@ -11,36 +13,108 @@
             margin: 0;
         }
 
-        header {
-            background-color: #57351f;
-            color: white;
+        nav {
+            background-color: #3b2416;
             padding: 20px;
         }
 
-        h1, h2 {
+        nav a {
+            color: white;
+            margin: 12px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d6a477;
+        }
+
+        header {
+            background-color: #57351f;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 35px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        .main-image {
+            width: 80%;
+            max-width: 700px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 25px;
+        }
+
+        h2 {
             color: #57351f;
         }
 
         .section {
             background-color: white;
-            margin: 20px;
-            padding: 20px;
-            border-radius: 10px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 12px;
+            width: 85%;
+            max-width: 900px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
 
         p {
             font-size: 17px;
-            line-height: 1.6;
+            line-height: 1.7;
+            color: #444;
         }
 
-        img {
-            width: 300px;
+        .services {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .service {
+            background-color: #f5e6d3;
+            padding: 20px;
+            width: 180px;
             border-radius: 10px;
         }
 
-        a {
+        .service h3 {
             color: #57351f;
-            text-decoration: none;
+        }
+
+        button {
+            background-color: #57351f;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #a66b42;
+        }
+
+        footer {
+            background-color: #3b2416;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            color: white;
         }
 
     </style>
@@ -48,108 +122,191 @@
 
 <body>
 
-<header>
-    <h1>About Coffee Time ☕</h1>
-    <p>Welcome to our cafe</p>
-</header>
+    <!-- Navigation Bar -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="drinks.html">Drinks</a>
+        <a href="desserts.html">Desserts</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 
 
-<div class="section">
+    <!-- Header -->
 
-    <h2>Our Story</h2>
+    <header>
 
-    <p>
-        Coffee Time is a lovely cafe where people can enjoy
-        delicious coffee and fresh desserts.
+        <h1>About Coffee Time ☕</h1>
 
-        We started our cafe to give customers a comfortable
-        place to relax, meet friends and enjoy their time.
-    </p>
+        <p style="color:white;">Your Perfect Place for Coffee and Happiness</p>
 
-    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=500">
-
-</div>
+    </header>
 
 
-<div class="section">
+    <!-- Main Image -->
 
-    <h2>Our Location 📍</h2>
-
-    <p>
-        Main Branch: Mansoura, Egypt
-    </p>
-
-    <p>
-        We are happy to welcome you every day!
-    </p>
-
-</div>
+    <img class="main-image"
+    src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900"
+    alt="Coffee Time Cafe">
 
 
-<div class="section">
+    <!-- Our Story -->
 
-    <h2>Our Branches 🏢</h2>
+    <div class="section">
 
-    <p>1. Mansoura Branch</p>
+        <h2>Our Story ❤️</h2>
 
-    <p>2. Cairo Branch</p>
+        <p>
+            Coffee Time is a lovely cafe where people can enjoy
+            delicious coffee and fresh desserts.
 
-    <p>3. Alexandria Branch</p>
+            We started our cafe to give customers a comfortable
+            place to relax, meet friends and enjoy their time.
 
-</div>
+            Our goal is to make every visit special and memorable.
+        </p>
 
-
-<div class="section">
-
-    <h2>Opening Hours 🕒</h2>
-
-    <p>Saturday - Thursday: 9:00 AM - 12:00 AM</p>
-
-    <p>Friday: 2:00 PM - 12:00 AM</p>
-
-</div>
+    </div>
 
 
-<div class="section">
+    <!-- Our Mission -->
 
-    <h2>Our Services ⭐</h2>
+    <div class="section">
 
-    <p>Fresh Coffee</p>
+        <h2>Our Mission 🎯</h2>
 
-    <p>Delicious Desserts</p>
+        <p>
+            Our mission is to serve high-quality coffee,
+            delicious desserts and excellent customer service.
 
-    <p>Comfortable Seating</p>
+            We always try to create a warm and friendly
+            atmosphere for everyone.
+        </p>
 
-    <p>Friendly Customer Service</p>
-
-    <p>Takeaway Orders</p>
-
-</div>
-
-
-<div class="section">
-
-    <h2>Why Choose Us? ❤️</h2>
-
-    <p>
-        We care about our customers and always try
-        to provide the best quality, good prices
-        and excellent service.
-    </p>
-
-</div>
+    </div>
 
 
-<a href="index.html">Back to Home</a>
+    <!-- Our Services -->
 
-<br><br>
+    <div class="section">
 
-<script>
+        <h2>Our Services ⭐</h2>
 
-    console.log("Welcome to Coffee Time");
+        <div class="services">
 
-</script>
+            <div class="service">
+                <h3>☕ Fresh Coffee</h3>
+                <p>Delicious coffee made with care.</p>
+            </div>
+
+            <div class="service">
+                <h3>🍰 Desserts</h3>
+                <p>Fresh and tasty desserts.</p>
+            </div>
+
+            <div class="service">
+                <h3>🪑 Comfortable Seating</h3>
+                <p>A relaxing place to enjoy your time.</p>
+            </div>
+
+            <div class="service">
+                <h3>📦 Takeaway</h3>
+                <p>Enjoy your favorite orders anywhere.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Our Branches -->
+
+    <div class="section">
+
+        <h2>Our Branches 📍</h2>
+
+        <p>1. Mansoura Branch - Egypt</p>
+
+        <p>2. Cairo Branch - Egypt</p>
+
+        <p>3. Alexandria Branch - Egypt</p>
+
+    </div>
+
+
+    <!-- Opening Hours -->
+
+    <div class="section">
+
+        <h2>Opening Hours 🕒</h2>
+
+        <p>Saturday - Thursday: 9:00 AM - 12:00 AM</p>
+
+        <p>Friday: 2:00 PM - 12:00 AM</p>
+
+    </div>
+
+
+    <!-- Why Choose Us -->
+
+    <div class="section">
+
+        <h2>Why Choose Us? ❤️</h2>
+
+        <p>
+            We care about our customers and always try
+            to provide the best quality, affordable prices
+            and excellent service.
+
+            Coffee Time is the perfect place to enjoy
+            delicious drinks and desserts with your friends.
+        </p>
+
+    </div>
+
+
+    <!-- Contact Information -->
+
+    <div class="section">
+
+        <h2>Contact Information 📞</h2>
+
+        <p>📍 Location: Mansoura, Egypt</p>
+
+        <p>📧 Email: coffeetime@example.com</p>
+
+        <p>📞 Phone: 01000000000</p>
+
+        <button onclick="location.href='contact.html'">
+            Contact Us
+        </button>
+
+        <button onclick="location.href='drinks.html'">
+            Explore Our Menu
+        </button>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>Coffee Time ☕</h3>
+
+        <p>Enjoy Every Moment With Coffee Time</p>
+
+        <p>© 2026 Coffee Time. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script>
+
+        console.log("Welcome to Coffee Time");
+
+    </script>
 
 </body>
 </html>
-

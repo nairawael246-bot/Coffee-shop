@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Desserts</title>
+
+    <style>
+        body {
+            background-color: #57351f;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        .dessert {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        img {
+            width: 200px;
+            height: 150px;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: #57351f;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #a66b42;
+        }
+
+        #cart {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        #result {
+            color: #57351f;
+            font-size: 18px;
+        }
+
+        .total {
+            color: #57351f;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>Our Desserts 🍰</h1>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="drinks.html">Drinks</a>
+    <a href="desserts.html">Desserts</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="dessert">
+    <h2>Chocolate Cake</h2>
+
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400">
+
+    <p>Price: 70 EGP</p>
+
+    <button onclick="order('Chocolate Cake', 70)">Order</button>
+</div>
+
+<div class="dessert">
+    <h2>Cheesecake</h2>
+
+    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400">
+
+    <p>Price: 80 EGP</p>
+
+    <button onclick="order('Cheesecake', 80)">Order</button>
+</div>
+
+<div class="dessert">
+    <h2>Cookies</h2>
+
+    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400">
+
+    <p>Price: 30 EGP</p>
+
+    <button onclick="order('Cookies', 30)">Order</button>
+</div>
+
+<div id="cart">
+
+    <h2>Your Orders 🛒</h2>
+
+    <p id="result">No orders yet</p>
+
+    <p class="total">
+        Total: <span id="total">0</span> EGP
+    </p>
+
+    <button onclick="clearCart()">Clear</button>
+
+    <button onclick="checkout()">Checkout</button>
+
+</div>
+
+<script>
+
+    let orders = [];
+    let total = 0;
+
+    function order(name, price) {
+
+        orders.push({
+            name: name,
+            price: price
+        });
+
+        total += price;
+
+        showOrders();
+
+    }
+
+    function showOrders() {
+
+        let result = "";
+
+        for (let i = 0; i < orders.length; i++) {
+
+            result += orders[i].name + " - "
+                   + orders[i].price + " EGP<br>";
+
+        }
+
+        if (orders.length === 0) {
+            result = "No orders yet";
+        }
+
+        document.getElementById("result").innerHTML = result;
+
+        document.getElementById("total").innerHTML = total;
+
+    }
+
+    function clearCart() {
+
+        orders = [];
+        total = 0;
+
+        showOrders();
+
+    }
+
+    function checkout() {
+
+        if (orders.length === 0) {
+
+            alert("Please order something first!");
+
+        } else {
+
+            alert("Your order is confirmed! ❤️ Total: "
+                  + total + " EGP");
+
+            clearCart();
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
